@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Login MongoDB</title>
+  </head>
+  <body>
+    <h2>Register</h2>
+    <input id="ruser" placeholder="username" />
+    <input id="rpass" placeholder="password" />
+    <button onclick="register()">Daftar</button>
+
+    <h2>Login</h2>
+    <input id="luser" placeholder="username" />
+    <input id="lpass" placeholder="password" />
+    <button onclick="login()">Login</button>
+
+    <script>
+      async function register() {
+        await fetch("/api/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: ruser.value,
+            password: rpass.value,
+          }),
+        });
+        alert("Register berhasil");
+      }
+
+      async function login() {
+        const res = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: luser.value,
+            password: lpass.value,
+          }),
+        });
+
+        const text = await res.text();
+        alert(text);
+      }
+    </script>
+  </body>
+</html>
